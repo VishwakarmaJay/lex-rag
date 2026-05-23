@@ -1,8 +1,15 @@
-# LexRAG - Sprint 1 Dependencies
+# LexRAG dependencies
 # PDF Parsing
 pymupdf==1.24.3
 pymupdfb==1.24.3
 pdfplumber==0.11.4
+
+# Retrieval / embeddings / vector store
+chromadb==1.5.8
+sentence-transformers==5.4.1
+rank-bm25==0.2.2
+torch==2.11.0
+numpy==2.4.6
 
 # Data validation
 pydantic==2.13.4

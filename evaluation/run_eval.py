@@ -110,6 +110,54 @@ def make_pipeline_runner(llm_prefer: str = "groq", sleep: float = 0.0):
     return runner
 
 
+def make_retrieval_runner():
+    """Returns a runner that uses ONLY retrieval (no LLM) — fast and free, for
+    measuring top-1/top-3 accuracy at scale without hitting cloud rate limits.
+    Hallucination is always reported empty (needs the LLM)."""
+    from retrieval.pipeline import retrieve
+
+    def runner(query, act_short, act_year, top_k):
+        start = time.time()
+        r = retrieve(query, act_short=act_short, act_year=act_year, top_k=top_k)
+        hits = [h.section_num for h in r.results]
+        return hits, [], round(time.time() - start, 3)
+
+    return runner
+
+
+# ── Index coverage (separates "not indexed" from "ranking" failures) ──────────
+
+def load_indexed_sections(act_short: str, act_year: str) -> set:
+    """Set of section numbers actually present in an act's index."""
+    from indexing.vector_store import VectorStore
+    vs = VectorStore()
+    name = vs.collection_name_for(act_short, act_year)
+    try:
+        col = vs.client.get_collection(name)
+        return {m["section_num"] for m in col.get(include=["metadatas"])["metadatas"]}
+    except Exception:
+        return set()
+
+
+def coverage_report(items: list[dict]) -> dict:
+    """For each item, is at least one expected section present in the index?"""
+    cache: dict[tuple, set] = {}
+    covered = 0
+    missing = []
+    for it in items:
+        key = (it.get("act_short"), it.get("act_year"))
+        if key not in cache:
+            cache[key] = load_indexed_sections(*key)
+        if set(it["expected_sections"]) & cache[key]:
+            covered += 1
+        else:
+            missing.append(it["id"])
+    n = len(items)
+    return {"n": n, "covered": covered,
+            "coverage_rate": round(covered / n, 3) if n else 0.0,
+            "missing_ids": missing}
+
+
 # ── Reporting ─────────────────────────────────────────────────────────────────
 
 def format_table(report: dict) -> str:
@@ -155,15 +203,26 @@ def main() -> None:
     parser.add_argument("--llm-prefer", default=os.environ.get("LLM_PREFER", "groq"))
     parser.add_argument("--top-k", type=int, default=5)
     parser.add_argument("--sleep", type=float, default=0.0, help="pause between queries (rate limits)")
+    parser.add_argument("--retrieval-only", action="store_true",
+                        help="measure retrieval accuracy without the LLM (fast, no rate limits)")
     args = parser.parse_args()
 
     from dotenv import load_dotenv
     load_dotenv()
 
     items = load_golden_set(args.golden)
-    runner = make_pipeline_runner(llm_prefer=args.llm_prefer, sleep=args.sleep)
+    runner = (make_retrieval_runner() if args.retrieval_only
+              else make_pipeline_runner(llm_prefer=args.llm_prefer, sleep=args.sleep))
     report = run_eval(items, runner, top_k=args.top_k)
     print(format_table(report))
+
+    cov = coverage_report(items)
+    print(f"\nIndex coverage: {cov['covered']}/{cov['n']} "
+          f"({cov['coverage_rate']:.0%}) golden items have an expected section in the index"
+          + (f" · missing: {', '.join(cov['missing_ids'])}" if cov["missing_ids"] else ""))
+    if args.retrieval_only:
+        print("(retrieval-only run — hallucination rate not measured)")
+
     path = save_results(report)
     print(f"\nSaved → {path}")
 
