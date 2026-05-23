@@ -1,0 +1,22 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "lexrag-ui",
+      "runtimeExecutable": "venv/bin/streamlit",
+      "runtimeArgs": ["run", "app.py", "--server.headless", "true", "--server.port", "8501"],
+      "port": 8501
+    },
+    {
+      "name": "lexrag-ui-diag",
+      "runtimeExecutable": "venv/bin/streamlit",
+      "runtimeArgs": ["run", "app.py", "--server.headless", "true", "--server.port", "8512"],
+      "port": 8512,
+      "env": {
+        "LEXRAG_EMBED_MODEL": "mini",
+        "LEXRAG_RERANKER": "fake",
+        "LLM_PREFER": "fake"
+      }
+    }
+  ]
+}

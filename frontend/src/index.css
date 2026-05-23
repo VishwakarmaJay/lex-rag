@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+/* ── Nyaya design tokens (exposed as Tailwind colors/utilities) ───────────── */
+@theme {
+  --color-paper: #fbf7f0;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f3eadb;
+  --color-ink: #27241d;
+  --color-muted: #6b6457;
+  --color-line: #e5dccb;
+  --color-primary: #2f6f4e;
+  --color-primary-dark: #245a3e;
+  --color-accent: #c8862b;
+  --color-alert: #a8412e;
+
+  --font-serif: Georgia, "Source Serif 4", "Times New Roman", serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+  letter-spacing: 0.2px;
+}
+
+/* Visible keyboard focus everywhere (accessibility). */
+*:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: 6px;
+}

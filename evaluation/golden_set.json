@@ -1,0 +1,32 @@
+{
+  "description": "LexRAG golden evaluation set. Each item maps a plain-language query to the section(s) that should appear in retrieval. expected_sections is a set of acceptable answers (any one counts as correct). STARTER SET — verify each expected section against the act text and grow toward 100 before quoting headline numbers.",
+  "version": "0.1",
+  "items": [
+    {"id": "ipc01", "query": "Someone beat me to death on purpose", "expected_sections": ["302", "300"], "act_short": "IPC", "act_year": "1860", "intent": "punishment", "notes": "murder"},
+    {"id": "ipc02", "query": "A man tried to kill me but I survived", "expected_sections": ["307"], "act_short": "IPC", "act_year": "1860", "intent": "offence", "notes": "attempt to murder"},
+    {"id": "ipc03", "query": "A rash driver knocked someone down and they died", "expected_sections": ["304A"], "act_short": "IPC", "act_year": "1860", "intent": "offence", "notes": "death by negligence"},
+    {"id": "ipc04", "query": "Someone beat me up with an iron rod and I was seriously injured", "expected_sections": ["326", "324"], "act_short": "IPC", "act_year": "1860", "intent": "offence", "notes": "grievous hurt by dangerous weapon"},
+    {"id": "ipc05", "query": "A neighbour slapped and punched me", "expected_sections": ["323", "321"], "act_short": "IPC", "act_year": "1860", "intent": "offence", "notes": "voluntarily causing hurt"},
+    {"id": "ipc06", "query": "My motorcycle was stolen from outside my house", "expected_sections": ["378", "379"], "act_short": "IPC", "act_year": "1860", "intent": "offence", "notes": "theft"},
+    {"id": "ipc07", "query": "Two men robbed me at knife-point on the road", "expected_sections": ["390", "392"], "act_short": "IPC", "act_year": "1860", "intent": "offence", "notes": "robbery"},
+    {"id": "ipc08", "query": "A gang of five looted a shop together", "expected_sections": ["391", "395"], "act_short": "IPC", "act_year": "1860", "intent": "offence", "notes": "dacoity"},
+    {"id": "ipc09", "query": "He threatened to hurt me unless I paid him money", "expected_sections": ["383", "384"], "act_short": "IPC", "act_year": "1860", "intent": "offence", "notes": "extortion"},
+    {"id": "ipc10", "query": "A shopkeeper tricked me into paying for goods he never delivered", "expected_sections": ["420", "415"], "act_short": "IPC", "act_year": "1860", "intent": "offence", "notes": "cheating"},
+    {"id": "ipc11", "query": "My business partner kept the money I gave him to hold", "expected_sections": ["406", "405"], "act_short": "IPC", "act_year": "1860", "intent": "offence", "notes": "criminal breach of trust"},
+    {"id": "ipc12", "query": "Someone forged my signature on a document", "expected_sections": ["463", "465"], "act_short": "IPC", "act_year": "1860", "intent": "offence", "notes": "forgery"},
+    {"id": "ipc13", "query": "A child was taken away from their parents without consent", "expected_sections": ["363", "359"], "act_short": "IPC", "act_year": "1860", "intent": "offence", "notes": "kidnapping"},
+    {"id": "ipc14", "query": "They locked me in a room and would not let me leave", "expected_sections": ["342", "340"], "act_short": "IPC", "act_year": "1860", "intent": "offence", "notes": "wrongful confinement"},
+    {"id": "ipc15", "query": "A person spread false statements that ruined my reputation", "expected_sections": ["499", "500"], "act_short": "IPC", "act_year": "1860", "intent": "offence", "notes": "defamation"},
+    {"id": "ipc16", "query": "He threatened to harm my family to scare me", "expected_sections": ["503", "506"], "act_short": "IPC", "act_year": "1860", "intent": "offence", "notes": "criminal intimidation"},
+    {"id": "ipc17", "query": "What is the punishment for criminal conspiracy?", "expected_sections": ["120B", "120A"], "act_short": "IPC", "act_year": "1860", "intent": "punishment", "notes": "criminal conspiracy"},
+    {"id": "ipc18", "query": "A mob gathered and started attacking people and property", "expected_sections": ["147", "146"], "act_short": "IPC", "act_year": "1860", "intent": "offence", "notes": "rioting"},
+    {"id": "ipc19", "query": "Someone broke into my house at night", "expected_sections": ["442", "441"], "act_short": "IPC", "act_year": "1860", "intent": "offence", "notes": "house trespass"},
+    {"id": "ipc20", "query": "What does the law say about abetting a crime?", "expected_sections": ["107", "109"], "act_short": "IPC", "act_year": "1860", "intent": "definition", "notes": "abetment"},
+    {"id": "ita01", "query": "Someone stole my identity online using my password", "expected_sections": ["66C"], "act_short": "ITA", "act_year": "2000", "intent": "offence", "notes": "identity theft"},
+    {"id": "ita02", "query": "A fraudster pretended to be a bank official online and cheated me", "expected_sections": ["66D"], "act_short": "ITA", "act_year": "2000", "intent": "offence", "notes": "cheating by personation by computer"},
+    {"id": "ita03", "query": "Someone captured and shared a private image of me without consent", "expected_sections": ["66E"], "act_short": "ITA", "act_year": "2000", "intent": "offence", "notes": "violation of privacy"},
+    {"id": "ita04", "query": "A hacker received my stolen computer data knowingly", "expected_sections": ["66B"], "act_short": "ITA", "act_year": "2000", "intent": "offence", "notes": "receiving stolen computer resource"},
+    {"id": "ita05", "query": "Someone published obscene material about me on the internet", "expected_sections": ["67"], "act_short": "ITA", "act_year": "2000", "intent": "offence", "notes": "publishing obscene material electronically"},
+    {"id": "ita06", "query": "A person tampered with the source code of a computer program", "expected_sections": ["65"], "act_short": "ITA", "act_year": "2000", "intent": "offence", "notes": "tampering with computer source documents"}
+  ]
+}

@@ -1,0 +1,30 @@
+# Secrets — never commit
+.env
+
+# Python
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Scratch / local artifacts
+scratch.py
+scratch2.py
+test_output.txt
+.DS_Store
+
+# Generated eval runs (the harness writes these locally)
+evaluation/results/
+
+# Generated index — regenerable from the PDFs via `python ingest_acts.py`.
+# Kept out of git to avoid committing ~36MB of binary vectors. Source PDFs in
+# data/ ARE committed so the index can be rebuilt.
+data/chroma_db/
+data/bm25_indexes/
+
+# Node / frontend
+node_modules/
+
+# Editor / agent local state
+.claude/settings.local.json
